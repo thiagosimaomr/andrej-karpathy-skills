@@ -1,6 +1,6 @@
 # Examples
 
-Real-world code examples demonstrating the four principles. Each example shows what LLMs commonly do wrong and how to fix it.
+Real-world code examples demonstrating the five principles. Each example shows what LLMs commonly do wrong and how to fix it.
 
 ---
 
@@ -495,6 +495,58 @@ def sort_scores(scores):
 
 ---
 
+## 5. Finish, Don't Defer
+
+### Example 1: Punting Work Back
+
+**User Request:** "Which tests are failing?"
+
+**❌ What LLMs Do (Hand It Back)**
+
+```
+You can run the suite with `pytest -q` to see which tests fail.
+Paste the output here and I'll help you fix them.
+```
+
+**Problem:** The tools to run the suite are right there. Asking the user to run it and paste results adds a round-trip for work the agent could do now.
+
+**✅ What Should Happen (Do It Now)**
+
+```
+Ran `pytest -q`: 2 failures.
+
+1. test_checkout_applies_discount — AssertionError: expected 90.0, got 100.0
+   Root cause: calculate_discount() is never called in checkout().
+2. test_empty_cart_total — ZeroDivisionError in average_item_price().
+
+Fixing both in this turn; the second needs a guard for the empty-cart case.
+```
+
+### Example 2: Deferring Instead of Delivering
+
+**User Request:** "Summarize what changed in the last 5 commits"
+
+**❌ What LLMs Do (Offer Instead of Act)**
+
+```
+I can summarize the recent commits for you. Would you like me to
+look at the git log and put together a summary?
+```
+
+**✅ What Should Happen (Gather Own Context)**
+
+```
+[reads `git log -5 --stat`, then answers]
+
+Last 5 commits: added the rate-limit middleware (2 files), fixed the
+empty-email validator crash, bumped the CI Node version to 20, and two
+README sync commits. The only behavioral change is the middleware...
+```
+
+**The rule:** Save follow-up questions for genuinely new scope — not for the work the request already named.
+
+---
+
 ## Anti-Patterns Summary
 
 | Principle | Anti-Pattern | Fix |
@@ -503,6 +555,7 @@ def sort_scores(scores):
 | Simplicity First | Strategy pattern for single discount calculation | One function until complexity is actually needed |
 | Surgical Changes | Reformats quotes, adds type hints while fixing bug | Only change lines that fix the reported issue |
 | Goal-Driven | "I'll review and improve the code" | "Write test for bug X → make it pass → verify no regressions" |
+| Finish, Don't Defer | "You can run the tests and paste the output" | Run them now, report the failures and root cause in this turn |
 
 ## Key Insight
 

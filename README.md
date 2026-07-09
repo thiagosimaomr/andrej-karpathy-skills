@@ -20,27 +20,28 @@ From Andrej's post:
 
 ## The Solution
 
-Four principles in one file that directly address these issues:
+Five principles in one file that directly address these issues:
 
 | Principle | Addresses |
 |-----------|-----------|
-| **Think Before Coding** | Wrong assumptions, hidden confusion, missing tradeoffs |
+| **Think Before Coding** | Wrong assumptions, hidden confusion, missing tradeoffs — and over-asking |
 | **Simplicity First** | Overcomplication, bloated abstractions |
 | **Surgical Changes** | Orthogonal edits, touching code you shouldn't |
 | **Goal-Driven Execution** | Leverage through tests-first, verifiable success criteria |
+| **Finish, Don't Defer** | Stalling, punting work back, incomplete handoffs |
 
-## The Four Principles in Detail
+## The Five Principles in Detail
 
 ### 1. Think Before Coding
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+**Don't assume. Don't hide confusion. Surface tradeoffs — then act.**
 
-LLMs often pick an interpretation silently and run with it. This principle forces explicit reasoning:
+LLMs often pick an interpretation silently and run with it — or, over-corrected, stall and ask about everything. This principle forces explicit reasoning, then decisive action:
 
-- **State assumptions explicitly** — If uncertain, ask rather than guess
-- **Present multiple interpretations** — Don't pick silently when ambiguity exists
+- **State assumptions, then act** — Name the assumption and proceed on the most reasonable one; don't wait for confirmation you don't need
+- **Ask only when it matters** — When interpretations genuinely diverge and guessing wrong wastes real work; otherwise pick the sensible default and name it
 - **Push back when warranted** — If a simpler approach exists, say so
-- **Stop when confused** — Name what's unclear and ask for clarification
+- **Calibrate by reversibility** — Reversible steps (local edits, running tests): make your best call and go; irreversible ones (pushing, deleting, sending): confirm first
 
 ### 2. Simplicity First
 
@@ -96,6 +97,16 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let the LLM loop independently. Weak criteria ("make it work") require constant clarification.
 
+### 5. Finish, Don't Defer
+
+**Do the work now. Don't hand back what you can complete yourself.**
+
+LLMs often stop short — offering to do the thing instead of doing it:
+
+- **Gather your own context** — Use the tools available instead of asking the user to supply what you can fetch
+- **Don't punt** — Never end by offering to do something the request already asked for; do it in this turn
+- **Deliver complete** — Save follow-up questions for genuinely new scope, not the work in front of you
+
 ## Install
 
 **Option A: Claude Code Plugin (recommended)**
@@ -145,6 +156,7 @@ These guidelines are working if you see:
 - **Fewer rewrites due to overcomplication** — Code is simple the first time
 - **Clarifying questions come before implementation** — Not after mistakes
 - **Clean, minimal PRs** — No drive-by refactoring or "improvements"
+- **Fewer stalls** — Sensible defaults and complete results instead of round-trips and deferred handoffs
 
 ## Customization
 
@@ -162,7 +174,7 @@ For project-specific rules, add sections like:
 
 ## Tradeoff Note
 
-These guidelines bias toward **caution over speed**. For trivial tasks (simple typo fixes, obvious one-liners), use judgment — not every change needs the full rigor.
+These guidelines bias toward **correctness over raw speed** — think first, change little, verify — not toward hesitation. For trivial tasks (simple typo fixes, obvious one-liners), use judgment; not every change needs the full rigor.
 
 The goal is reducing costly mistakes on non-trivial work, not slowing down simple tasks.
 
